@@ -65,7 +65,7 @@ export default function RightSidebar() {
             onClick={() => setShowAllUsers((prev) => !prev)}
             className="text-sm font-medium text-vibrant-blue cursor-pointer hover:underline"
           >
-            {showAllUsers ? "show less" : "see all"}
+            {showAllUsers ? "Show less" : "See all"}
           </button>
         </div>
 
