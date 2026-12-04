@@ -1,4 +1,5 @@
 import { useState, useEffect, useContext } from "react";
+import { useNavigate, Link } from "react-router-dom";
 import { FormContext } from "../pages/Home";
 import ApiRequest from "../services/api";
 import defaultProfile from "../assets/Defaultgirl.png";
@@ -12,6 +13,7 @@ const TRENDING_TOPICS = [
 ];
 
 export default function RightSidebar() {
+  const navigate = useNavigate();
   const [users, setUsers] = useState([]);
   const [loading, setLoading] = useState(true);
   const [showAllUsers, setShowAllUsers] = useState(false);
@@ -99,12 +101,13 @@ export default function RightSidebar() {
                     </p>
                   </div>
                 </div>
-                <button
+                <Link
+                  to={`/profile/${user.id}`}
                   type="button"
                   className="shrink-0 text-xs font-semibold px-3 py-1.5 rounded-lg bg-vibrant-blue text-white hover:opacity-90 transition cursor-pointer"
                 >
                   View Profile
-                </button>
+                </Link>
               </div>
             );
           })
