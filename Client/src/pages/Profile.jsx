@@ -1,6 +1,7 @@
 import { useParams } from "react-router-dom";
 import { useState, useEffect } from "react";
 import ApiRequest from "../services/api";
+import defaultProfile from "../assets/Defaultgirl.png";
 
 export default function Profile() {
   const { userId } = useParams();
@@ -77,5 +78,19 @@ export default function Profile() {
       </div>
     );
   }
-  return <div></div>;
+  const displayName = user?.username || user?.name || "User";
+  return (
+    <div>
+      <div>
+        <img
+          src={user?.photoUrl || user?.avatar || defaultProfile}
+          alt={displayName}
+        />
+      </div>
+      <div>
+        <h1>{displayName}</h1>
+        {user?.bio && <p>{user.bio}</p>}
+      </div>
+    </div>
+  );
 }
