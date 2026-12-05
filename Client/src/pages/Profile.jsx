@@ -59,22 +59,28 @@ export default function Profile() {
   console.log("Profile Userid : ", userId);
   if (loading) {
     return (
-      <div>
-        <p>Loading Profile...</p>
+      <div className="min-h-screen bg-background flex items-center justify-center p-6">
+        <p className="text-sm font-medium text-slate-600">Loading Profile...</p>
       </div>
     );
   }
   if (notFound) {
     return (
-      <div>
-        <p>User not Found!</p>
+      <div className="min-h-screen bg-background flex items-center justify-center p-6">
+        <div className="bg-white/80 backdrop-blur rounded-2xl p-6 shadow-sm border border-blue-100 text-center">
+          <p className="text-base font-medium text-slate-800">
+            User not Found!
+          </p>
+        </div>
       </div>
     );
   }
   if (error) {
     return (
-      <div>
-        <p>{error}</p>
+      <div className="min-h-screen bg-background flex items-center justify-center p-6">
+        <div className="bg-white/80 backdrop-blur rounded-2xl p-6 shadow-sm border border-blue-100 text-center">
+          <p className="text-sm font-medium text-red-600">{error}</p>
+        </div>
       </div>
     );
   }
