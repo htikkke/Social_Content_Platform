@@ -1,7 +1,19 @@
 import { useParams } from "react-router-dom";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useContext } from "react";
+import { FormContext } from "./Home";
 import ApiRequest from "../services/api";
 import defaultProfile from "../assets/Defaultgirl.png";
+
+function formatJoinedDate(dateValue) {
+  if (!dateValue) return null;
+  const parsed = new Date(dateValue);
+  if (Number.isNaN(parsed.getTime())) return null;
+  return parsed.toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+  });
+}
 
 export default function Profile() {
   const { userId } = useParams();
@@ -9,6 +21,7 @@ export default function Profile() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [notFound, setNotFound] = useState(false);
+  const { currentUser } = useContext(FormContext);
 
   useEffect(() => {
     let isMounted = true;
