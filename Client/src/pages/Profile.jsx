@@ -7,6 +7,7 @@ export default function Profile() {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [notFound, setNotFound] = useState(false);
 
   useEffect(() => {
     let isMounted = true;
@@ -14,13 +15,28 @@ export default function Profile() {
     async function fetchUserProfile() {
       setLoading(true);
       setError("");
+      setNotFound(false);
+
       try {
         const res = await ApiRequest(`/users/${userId}`);
         if (!isMounted) return;
-        setUser(res?.data ?? res);
+
+        const profileData = res?.data ?? res;
+        if (!profileData) {
+          setNotFound(true);
+          setUser(null);
+          return;
+        }
+        setUser(profileData);
       } catch (err) {
         if (!isMounted) return;
-        setError(err?.message || "Failed to load user Profile.");
+        const status = err?.status ?? err?.response?.status;
+        if (status === 404) {
+          setNotFound(true);
+          setUser(null);
+        } else {
+          setError(err?.message || "Failed to load user Profile.");
+        }
       } finally {
         if (isMounted) {
           setLoading(false);
@@ -30,6 +46,7 @@ export default function Profile() {
     if (userId) {
       fetchUserProfile();
     } else {
+      setNotFound(true);
       setLoading(false);
     }
 
