@@ -56,5 +56,26 @@ export default function Profile() {
   }, [userId]);
 
   console.log("Profile Userid : ", userId);
+  if (loading) {
+    return (
+      <div>
+        <p>Loading Profile...</p>
+      </div>
+    );
+  }
+  if (notFound) {
+    return (
+      <div>
+        <p>User not Found!</p>
+      </div>
+    );
+  }
+  if (error) {
+    return (
+      <div>
+        <p>{error}</p>
+      </div>
+    );
+  }
   return <div></div>;
 }
