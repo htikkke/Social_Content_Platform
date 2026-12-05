@@ -86,16 +86,19 @@ export default function Profile() {
   }
   const displayName = user?.username || user?.name || "User";
   return (
-    <div>
-      <div>
+    <div className="min-h-screen bg-background p-6">
+      <div className="max-w-3xl mx-auto bg-white/80 backdrop-blur rounded-2xl p-6 shadow-sm border border-blue-100 flex flex-col items-center gap-4">
         <img
           src={user?.photoUrl || user?.avatar || defaultProfile}
           alt={displayName}
+          className="w-20 h-20 rounded-full object-cover border-2 border-white shrink-0"
         />
-      </div>
-      <div>
-        <h1>{displayName}</h1>
-        {user?.bio && <p>{user.bio}</p>}
+        <div>
+          <h1 className="text-xl font-bold text-slate-900">{displayName}</h1>
+          {user?.bio && (
+            <p className="text-sm text-slate-600 mt-1">{user.bio}</p>
+          )}
+        </div>
       </div>
     </div>
   );
