@@ -6,7 +6,7 @@ import profileIcon from "../assets/user-solid.svg";
 import leftsideImage from "../assets/leftsidebar.png";
 
 export default function LeftSidebar() {
-  const { activeTab, setActiveTab } = useContext(FormContext);
+  const { activeTab, setActiveTab, currentUser } = useContext(FormContext);
   const navigate = useNavigate();
 
   const isHomeActive = activeTab === "home";

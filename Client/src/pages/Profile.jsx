@@ -102,10 +102,16 @@ export default function Profile() {
   }
   const displayName = user?.username || user?.name || "User";
   const formattedDate = formatJoinedDate(user?.createdAt);
+  const activeUser = currentUser?.user ?? currentUser;
+  const profileUser = user?.user ?? user;
+
+  const currentUserId = activeUser?.id ?? activeUser?._id;
+  const profileUserId = profileUser?.id ?? profileUser?._id ?? userId;
+
   const isOwnProfile =
-    currentUser?.id != null &&
-    user?.id != null &&
-    String(currentUser.id) === String(user.id);
+    currentUserId != null &&
+    profileUserId != null &&
+    String(currentUserId) === String(profileUserId);
   return (
     <div className="min-h-screen bg-[#eef3fb] py-8 px-4 sm:px-6">
       <div className="max-w-3xl mx-auto bg-white/80 backdrop-blur rounded-2xl p-6 sm:p-8 shadow-sm border border-blue-100">
