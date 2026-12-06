@@ -12,6 +12,16 @@ export default function LeftSidebar() {
   const isHomeActive = activeTab === "home";
   const isProfileActive = activeTab === "profile";
 
+  const handleProfileClick = () => {
+    setActiveTab("profile");
+    const targetUserId = currentUser?.id ?? currentUser?._id;
+    if (targetUserId) {
+      navigate(`/profile/${targetUserId}`);
+    } else {
+      navigate("/login");
+    }
+  };
+
   return (
     <aside className="hidden lg:flex lg:col-span-2 h-full flex-col gap-3 bg-white/80 backdrop-blur rounded-r-2xl p-4 shadow-sm border border-blue-100">
       <button
