@@ -1,6 +1,6 @@
 import { useState, useEffect, useContext } from "react";
 import { useNavigate, Link } from "react-router-dom";
-import { FormContext } from "../pages/Home";
+import { FormContext } from "../context/FormContext";
 import ApiRequest from "../services/api";
 import defaultProfile from "../assets/Defaultgirl.png";
 import rightsideImage from "../assets/explore.png";

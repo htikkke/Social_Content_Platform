@@ -1,6 +1,6 @@
 import { useParams } from "react-router-dom";
 import { useState, useEffect, useContext } from "react";
-import { FormContext } from "./Home";
+import { FormContext } from "../context/FormContext";
 import ApiRequest from "../services/api";
 import defaultProfile from "../assets/Defaultgirl.png";
 

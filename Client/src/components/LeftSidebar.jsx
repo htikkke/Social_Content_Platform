@@ -1,11 +1,13 @@
 import { useContext } from "react";
-import { FormContext } from "../pages/Home";
+import { useNavigate } from "react-router-dom";
+import { FormContext } from "../context/FormContext";
 import homeIcon from "../assets/house-solid.svg";
 import profileIcon from "../assets/user-solid.svg";
 import leftsideImage from "../assets/leftsidebar.png";
 
 export default function LeftSidebar() {
   const { activeTab, setActiveTab } = useContext(FormContext);
+  const navigate = useNavigate();
 
   const isHomeActive = activeTab === "home";
   const isProfileActive = activeTab === "profile";

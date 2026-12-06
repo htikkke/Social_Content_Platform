@@ -1,5 +1,5 @@
 import { useContext } from "react";
-import { FormContext } from "../pages/Home";
+import { FormContext } from "../context/FormContext";
 import defaultProfile from "../assets/Defaultgirl.png";
 import homeIcon from "../assets/house-solid.svg";
 import profileIcon from "../assets/user-solid.svg";
