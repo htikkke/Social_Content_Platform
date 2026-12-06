@@ -26,7 +26,10 @@ export default function LeftSidebar() {
     <aside className="hidden lg:flex lg:col-span-2 h-full flex-col gap-3 bg-white/80 backdrop-blur rounded-r-2xl p-4 shadow-sm border border-blue-100">
       <button
         type="button"
-        onClick={() => setActiveTab("home")}
+        onClick={() => {
+          setActiveTab("home");
+          navigate("/home");
+        }}
         className={`w-full flex items-center justify-start gap-3 px-4 py-3 rounded-xl font-semibold transition cursor-pointer ${
           isHomeActive
             ? "bg-vibrant-blue text-white shadow-sm"
@@ -45,7 +48,7 @@ export default function LeftSidebar() {
 
       <button
         type="button"
-        onClick={() => setActiveTab("profile")}
+        onClick={handleProfileClick}
         className={`w-full flex items-center justify-start gap-3 px-4 py-3 rounded-xl font-semibold transition cursor-pointer ${
           isProfileActive
             ? "bg-vibrant-blue text-white shadow-sm"
