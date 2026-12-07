@@ -12,6 +12,16 @@ export default function App() {
   const [currentUser, setCurrentUser] = useState(null);
   const navigate = useNavigate();
 
+  const handleProfileClick = () => {
+    setActiveTab("profile");
+    const targetUserId = currentUser?.id ?? currentUser?._id;
+    if (targetUserId) {
+      navigate(`/profile/${targetUserId}`);
+    } else {
+      navigate("/login");
+    }
+  };
+
   useEffect(() => {
     let isMounted = true;
     async function fetchCurrentUser() {
@@ -37,7 +47,13 @@ export default function App() {
 
   return (
     <FormContext.Provider
-      value={{ activeTab, setActiveTab, currentUser, setCurrentUser }}
+      value={{
+        activeTab,
+        setActiveTab,
+        currentUser,
+        setCurrentUser,
+        handleProfileClick,
+      }}
     >
       <Routes>
         <Route path="/" element={<Login />} />
