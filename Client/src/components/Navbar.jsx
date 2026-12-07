@@ -6,7 +6,8 @@ import profileIcon from "../assets/user-solid.svg";
 import logoutIcon from "../assets/logout.png";
 
 export default function Navbar() {
-  const { activeTab, setActiveTab, currentUser } = useContext(FormContext);
+  const { activeTab, setActiveTab, currentUser, handleProfileClick } =
+    useContext(FormContext);
 
   return (
     <header className="sticky top-0 z-20 bg-vibrant-blue px-4 sm:px-6 py-3 shadow-md">
@@ -37,7 +38,7 @@ export default function Navbar() {
 
           <button
             type="button"
-            onClick={() => setActiveTab("profile")}
+            onClick={handleProfileClick}
             className={`flex items-center gap-2 px-3 py-2 rounded-lg font-medium text-sm sm:text-base transition cursor-pointer ${
               activeTab === "profile"
                 ? "bg-white/20 text-white font-semibold"
