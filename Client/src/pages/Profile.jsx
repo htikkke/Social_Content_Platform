@@ -24,6 +24,10 @@ export default function Profile() {
   const [error, setError] = useState("");
   const [notFound, setNotFound] = useState(false);
   const { currentUser } = useContext(FormContext);
+  const [isEditing, setIsEditing] = useState(false);
+  const [isUpdating, setIsUpdating] = useState(false);
+  const [updateSuccess, setUpdateSuccess] = useState(false);
+  const [updateError, setUpdateError] = useState("");
 
   useEffect(() => {
     let isMounted = true;
