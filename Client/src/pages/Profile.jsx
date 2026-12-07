@@ -24,10 +24,17 @@ export default function Profile() {
   const [error, setError] = useState("");
   const [notFound, setNotFound] = useState(false);
   const { currentUser } = useContext(FormContext);
+  // Edit & update states
   const [isEditing, setIsEditing] = useState(false);
   const [isUpdating, setIsUpdating] = useState(false);
   const [updateSuccess, setUpdateSuccess] = useState(false);
   const [updateError, setUpdateError] = useState("");
+  const [formData, setFormData] = useState({
+    username: "",
+    email: "",
+    bio: "",
+    photoUrl: "",
+  });
 
   const handleStartEdit = () => {
     setUpdateError("");
