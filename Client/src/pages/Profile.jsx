@@ -2,6 +2,8 @@ import { useParams } from "react-router-dom";
 import { useState, useEffect, useContext } from "react";
 import { FormContext } from "../context/FormContext";
 import ApiRequest from "../services/api";
+import LeftSidebar from "../components/LeftSidebar";
+import RightSidebar from "../components/RightSidebar";
 import defaultProfile from "../assets/Defaultgirl.png";
 
 function formatJoinedDate(dateValue) {
@@ -113,7 +115,8 @@ export default function Profile() {
     profileUserId != null &&
     String(currentUserId) === String(profileUserId);
   return (
-    <div className="min-h-screen bg-[#eef3fb] py-8 px-4 sm:px-6">
+    <div className=" bg-[#eef3fb] py-8 px-4 sm:px-6 flex-1 min-h-0 w-full grid grid-cols-1 lg:grid-cols-12">
+      {isOwnProfile && <LeftSidebar />}
       <div className="max-w-3xl mx-auto bg-white/80 backdrop-blur rounded-2xl p-6 sm:p-8 shadow-sm border border-blue-100">
         {/* Top banner accent */}
         <div className="h-24 -mx-6 -mt-6 sm:-mx-8 sm:-mt-8 mb-6 rounded-t-2xl bg-linear-to-r from-blue-500/15 via-indigo-500/15 to-sky-400/15 border-b border-blue-100" />
@@ -164,6 +167,7 @@ export default function Profile() {
           )}
         </div>
       </div>
+      {isOwnProfile && <RightSidebar />}
     </div>
   );
 }
