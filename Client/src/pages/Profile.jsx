@@ -29,6 +29,12 @@ export default function Profile() {
   const [updateSuccess, setUpdateSuccess] = useState(false);
   const [updateError, setUpdateError] = useState("");
 
+  const handleStartEdit = () => {
+    setUpdateError("");
+    setUpdateSuccess(false);
+    setIsEditing(true);
+  };
+
   useEffect(() => {
     let isMounted = true;
 
@@ -183,6 +189,7 @@ export default function Profile() {
                 <div className="pt-2">
                   <button
                     type="button"
+                    onClick={handleStartEdit}
                     className="px-5 py-2 rounded-xl text-sm font-semibold bg-[#2563eb] text-white shadow-sm hover:bg-blue-700 active:scale-[0.99] transition cursor-pointer"
                   >
                     Edit Profile
