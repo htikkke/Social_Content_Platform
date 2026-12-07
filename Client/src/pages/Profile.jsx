@@ -115,59 +115,81 @@ export default function Profile() {
     profileUserId != null &&
     String(currentUserId) === String(profileUserId);
   return (
-    <div className=" bg-[#eef3fb] py-8 px-4 sm:px-6 flex-1 min-h-0 w-full grid grid-cols-1 lg:grid-cols-12">
-      {isOwnProfile && <LeftSidebar />}
-      <div className="max-w-3xl mx-auto bg-white/80 backdrop-blur rounded-2xl p-6 sm:p-8 shadow-sm border border-blue-100">
-        {/* Top banner accent */}
-        <div className="h-24 -mx-6 -mt-6 sm:-mx-8 sm:-mt-8 mb-6 rounded-t-2xl bg-linear-to-r from-blue-500/15 via-indigo-500/15 to-sky-400/15 border-b border-blue-100" />
-
-        <div className="flex flex-col items-center text-center gap-4 -mt-16 sm:-mt-16">
-          <div className="w-24 h-24 rounded-full overflow-hidden border-4 border-white shadow-sm bg-white shrink-0">
-            <img
-              src={user?.photoUrl || user?.avatar || defaultProfile}
-              alt={displayName}
-              className="w-full h-full object-cover object-center"
-            />
+    <div className="min-h-screen bg-[#eef3fb] flex flex-col">
+      <div className="flex-1 w-full grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-start py-6 px-3 sm:px-6">
+        {isOwnProfile && (
+          <div className="lg:col-span-2 h-full">
+            <LeftSidebar />
           </div>
+        )}
 
-          <div className="space-y-1.5 max-w-md">
-            <h1 className="text-2xl font-bold text-slate-900">{displayName}</h1>
+        <div
+          className={
+            isOwnProfile
+              ? "lg:col-span-7 w-full"
+              : "lg:col-span-12 w-full max-w-3xl mx-auto"
+          }
+        >
+          <div className="w-full bg-white/80 backdrop-blur rounded-2xl p-6 sm:p-8 shadow-sm border border-blue-100">
+            {/* Top banner accent */}
+            <div className="h-24 -mx-6 -mt-6 sm:-mx-8 sm:-mt-8 mb-6 rounded-t-2xl bg-gradient-to-r from-blue-500/15 via-indigo-500/15 to-sky-400/15 border-b border-blue-100" />
 
-            {user?.bio && (
-              <p className="text-sm text-slate-600 leading-relaxed">
-                {user.bio}
-              </p>
-            )}
-          </div>
+            <div className="flex flex-col items-center text-center gap-4 -mt-16">
+              <div className="w-24 h-24 rounded-full overflow-hidden border-4 border-white shadow-sm bg-white shrink-0">
+                <img
+                  src={user?.photoUrl || user?.avatar || defaultProfile}
+                  alt={displayName}
+                  className="w-full h-full object-cover object-center"
+                />
+              </div>
 
-          {/* Meta info pills */}
-          <div className="flex flex-wrap items-center justify-center gap-2.5 pt-1 text-xs text-slate-600">
-            {user?.email && (
-              <span className="px-3 py-1.5 rounded-full bg-slate-100/90 border border-slate-200/70 font-medium text-slate-700">
-                {user.email}
-              </span>
-            )}
-            {formattedDate && (
-              <span className="px-3 py-1.5 rounded-full bg-blue-50/90 border border-blue-100 font-medium text-slate-600">
-                Joined {formattedDate}
-              </span>
-            )}
-          </div>
+              <div className="space-y-1.5 max-w-md">
+                <h1 className="text-2xl font-bold text-slate-900">
+                  {displayName}
+                </h1>
 
-          {/* Action button for own profile */}
-          {isOwnProfile && (
-            <div className="pt-2">
-              <button
-                type="button"
-                className="px-5 py-2 rounded-xl text-sm font-semibold bg-[#2563eb] text-white shadow-sm hover:bg-blue-700 active:scale-[0.99] transition cursor-pointer"
-              >
-                Edit Profile
-              </button>
+                {user?.bio && (
+                  <p className="text-sm text-slate-600 leading-relaxed">
+                    {user.bio}
+                  </p>
+                )}
+              </div>
+
+              {/* Meta info pills */}
+              <div className="flex flex-wrap items-center justify-center gap-2.5 pt-1 text-xs text-slate-600">
+                {user?.email && (
+                  <span className="px-3 py-1.5 rounded-full bg-slate-100/90 border border-slate-200/70 font-medium text-slate-700">
+                    {user.email}
+                  </span>
+                )}
+                {formattedDate && (
+                  <span className="px-3 py-1.5 rounded-full bg-blue-50/90 border border-blue-100 font-medium text-slate-600">
+                    Joined {formattedDate}
+                  </span>
+                )}
+              </div>
+
+              {/* Action button for own profile */}
+              {isOwnProfile && (
+                <div className="pt-2">
+                  <button
+                    type="button"
+                    className="px-5 py-2 rounded-xl text-sm font-semibold bg-[#2563eb] text-white shadow-sm hover:bg-blue-700 active:scale-[0.99] transition cursor-pointer"
+                  >
+                    Edit Profile
+                  </button>
+                </div>
+              )}
             </div>
-          )}
+          </div>
         </div>
+
+        {isOwnProfile && (
+          <div className="lg:col-span-3 w-full">
+            <RightSidebar />
+          </div>
+        )}
       </div>
-      {isOwnProfile && <RightSidebar />}
     </div>
   );
 }
