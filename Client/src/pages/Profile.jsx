@@ -37,6 +37,12 @@ export default function Profile() {
   });
 
   const handleStartEdit = () => {
+    setFormData({
+      username: profileUser?.username ?? profileUser?.name ?? "",
+      email: profileUser?.email ?? "",
+      bio: profileUser?.bio ?? "",
+      photoUrl: profileUser?.photoUrl ?? profileUser?.avatar ?? "",
+    });
     setUpdateError("");
     setUpdateSuccess(false);
     setIsEditing(true);
