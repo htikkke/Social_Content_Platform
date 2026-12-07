@@ -37,7 +37,11 @@ export default function Profile() {
         const res = await ApiRequest(`/users/${userId}`);
         if (!isMounted) return;
 
-        const profileData = res?.data ?? res;
+        const profileData =
+          res?.user ??
+          res?.data?.user ??
+          (res?.data && typeof res.data === "object" ? res.data : null) ??
+          (res?.id || res?._id ? res : null);
         if (!profileData) {
           setNotFound(true);
           setUser(null);
@@ -70,8 +74,6 @@ export default function Profile() {
       isMounted = false;
     };
   }, [userId]);
-
-  console.log("Profile Userid : ", userId);
   if (loading) {
     return (
       <div className="min-h-screen bg-background flex items-center justify-center p-6">
@@ -102,10 +104,13 @@ export default function Profile() {
       </div>
     );
   }
-  const displayName = user?.username || user?.name || "User";
-  const formattedDate = formatJoinedDate(user?.createdAt);
-  const activeUser = currentUser?.user ?? currentUser;
   const profileUser = user?.user ?? user;
+  const activeUser = currentUser?.user ?? currentUser;
+
+  const displayName = profileUser?.username || profileUser?.name || "User";
+  const formattedDate = formatJoinedDate(
+    profileUser?.createdAt ?? profileUser?.created_at,
+  );
 
   const currentUserId = activeUser?.id ?? activeUser?._id;
   const profileUserId = profileUser?.id ?? profileUser?._id ?? userId;
