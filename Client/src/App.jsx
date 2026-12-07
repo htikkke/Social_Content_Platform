@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Route, Routes, useNavigate } from "react-router-dom";
+import { Route, Routes, useNavigate, useLocation } from "react-router-dom";
 import { FormContext } from "./context/FormContext";
 import ApiRequest from "./services/api";
 import Home from "./pages/Home";
@@ -44,6 +44,15 @@ export default function App() {
       isMounted = false;
     };
   }, [navigate]);
+
+  const location = useLocation();
+  useEffect(() => {
+    if (location.pathname === "/home") {
+      setActiveTab("home");
+    } else if (location.pathname.startsWith("/profile")) {
+      setActiveTab("profile");
+    }
+  }, [location.pathname, setActiveTab]);
 
   return (
     <FormContext.Provider
