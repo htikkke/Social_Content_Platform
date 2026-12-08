@@ -48,6 +48,11 @@ export default function Profile() {
     setIsEditing(true);
   };
 
+  const handleCancelEdit = () => {
+    setIsEditing(false);
+    setUpdateError("");
+  };
+
   useEffect(() => {
     let isMounted = true;
 
