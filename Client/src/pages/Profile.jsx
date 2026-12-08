@@ -53,6 +53,14 @@ export default function Profile() {
     setUpdateError("");
   };
 
+  const handleFieldChange = (e) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+  };
+  
   useEffect(() => {
     let isMounted = true;
 
