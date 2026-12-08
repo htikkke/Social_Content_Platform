@@ -215,8 +215,16 @@ export default function Profile() {
           }
         >
           <div className="w-full bg-white/80 backdrop-blur rounded-2xl p-6 sm:p-8 shadow-sm border border-blue-100">
+            {/* Top Mode Header Bar */}
+            <div>
+              <span>{isEditing ? "Editing Profile" : "Profile Overview"}</span>
+              {isEditing && <span>Editing</span>}
+            </div>
+            {updateSuccess && !isEditing && (
+              <div>Profile Updated Successfully!</div>
+            )}
             {/* Top banner accent */}
-            <div className="h-24 -mx-6 -mt-6 sm:-mx-8 sm:-mt-8 mb-6 rounded-t-2xl bg-gradient-to-r from-blue-500/15 via-indigo-500/15 to-sky-400/15 border-b border-blue-100" />
+            <div className="h-24 -mx-6 -mt-6 sm:-mx-8 sm:-mt-8 mb-6 rounded-t-2xl bg-linear-to-r from-blue-500/15 via-indigo-500/15 to-sky-400/15 border-b border-blue-100" />
 
             <div className="flex flex-col items-center text-center gap-4 -mt-16">
               <div className="w-24 h-24 rounded-full overflow-hidden border-4 border-white shadow-sm bg-white shrink-0">
