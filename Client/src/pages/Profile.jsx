@@ -215,18 +215,27 @@ export default function Profile() {
           }
         >
           <div className="w-full bg-white/80 backdrop-blur rounded-2xl p-6 sm:p-8 shadow-sm border border-blue-100">
-            {/* Top Mode Header Bar */}
-            <div>
-              <span>{isEditing ? "Editing Profile" : "Profile Overview"}</span>
-              {isEditing && <span>Editing</span>}
-            </div>
-            {updateSuccess && !isEditing && (
-              <div>Profile Updated Successfully!</div>
-            )}
-            {/* Top banner accent */}
-            <div className="h-24 -mx-6 -mt-6 sm:-mx-8 sm:-mt-8 mb-6 rounded-t-2xl bg-linear-to-r from-blue-500/15 via-indigo-500/15 to-sky-400/15 border-b border-blue-100" />
+{/* Top Mode Header Bar */}
+            <div className="flex items-center justify-between gap-3 h-14 -mx-6 -mt-6 sm:-mx-8 sm:-mt-8 mb-6 px-6 rounded-t-2xl bg-gradient-to-r from-blue-500/15 via-indigo-500/15 to-sky-400/15 border-b border-blue-100">
+              <span className="text-xs font-semibold uppercase tracking-wider text-slate-600">
+                {isEditing ? "Editing Profile" : "Profile Overview"}
+              </span>
 
-            <div className="flex flex-col items-center text-center gap-4 -mt-16">
+              {isEditing && (
+                <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-blue-600/10 text-blue-700 border border-blue-200">
+                  Editing
+                </span>
+              )}
+            </div>
+
+            {updateSuccess && !isEditing && (
+              <div className="mb-5 px-4 py-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-medium text-emerald-700 text-center">
+                Profile updated successfully.
+              </div>
+            )}
+            {/* Profile body */}
+            {!isEditing ? (
+                          <div className="flex flex-col items-center text-center gap-4 -mt-16">
               <div className="w-24 h-24 rounded-full overflow-hidden border-4 border-white shadow-sm bg-white shrink-0">
                 <img
                   src={user?.photoUrl || user?.avatar || defaultProfile}
@@ -274,7 +283,9 @@ export default function Profile() {
                 </div>
               )}
             </div>
-          </div>
+            ) : (
+              <div></div>
+            )}
         </div>
 
         {isOwnProfile && (
