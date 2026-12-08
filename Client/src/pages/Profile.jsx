@@ -23,7 +23,7 @@ export default function Profile() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [notFound, setNotFound] = useState(false);
-  const { currentUser } = useContext(FormContext);
+  const { setCurrentUser, currentUser } = useContext(FormContext);
   // Edit & update states
   const [isEditing, setIsEditing] = useState(false);
   const [isUpdating, setIsUpdating] = useState(false);
@@ -60,7 +60,50 @@ export default function Profile() {
       [name]: value,
     }));
   };
-  
+
+  const handleSaveProfile = async (e) => {
+    e.preventDefault();
+    if (!profileUserId) return;
+
+    setIsUpdating(true);
+    setUpdateError("");
+    setUpdateSuccess(false);
+
+    try {
+      const payload = {
+        username: formData.username.trim(),
+        email: formData.email.trim(),
+        bio: formData.bio,
+        photoUrl: formData.photoUrl.trim(),
+      };
+
+      const res = await ApiRequest(`/users/${profileUserId}`, {
+        method: "PATCH",
+        body: JSON.stringify(payload),
+      });
+
+      const updatedUser = res?.user ??
+        res?.data?.user ??
+        (res?.data && typeof res.data === "object" ? res.data : null) ?? {
+          ...profileUser,
+          ...payload,
+        };
+
+      setUser(updatedUser);
+      if (setCurrentUser) {
+        setCurrentUser((prev) => {
+          if (!prev) return updatedUser;
+          return prev?.user ? { ...prev, user: updatedUser } : updatedUser;
+        });
+      }
+      setUpdateSuccess(true);
+      setIsEditing(false);
+    } catch (err) {
+      setUpdateError(err?.message || "Failed to update profile.");
+    } finally {
+      setIsUpdating(false);
+    }
+  };
   useEffect(() => {
     let isMounted = true;
 
