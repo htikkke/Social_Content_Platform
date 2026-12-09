@@ -243,7 +243,7 @@ export default function Profile() {
               )}
             </div>
 
-            {updateSuccess && !isEditing && (
+            {isOwnProfile && updateSuccess && !isEditing && (
               <div className="mb-5 px-4 py-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-medium text-emerald-700 text-center">
                 Profile updated successfully.
               </div>
