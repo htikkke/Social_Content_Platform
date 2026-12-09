@@ -184,11 +184,13 @@ export default function Profile() {
 
       const res = await ApiRequest(`/users/${profileUserId}`, {
         method: "PATCH",
+        headers: {
+          "Content-Type": "application/json",
+        },
         body: JSON.stringify(payload),
       });
 
-      const updatedUser =
-        res?.user ??
+      const updatedUser = res?.user ??
         res?.data?.user ??
         (res?.data && typeof res.data === "object" ? res.data : null) ?? {
           ...profileUser,
