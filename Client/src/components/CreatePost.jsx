@@ -5,6 +5,16 @@ import defaultProfile from "../assets/Defaultgirl.png";
 import arrow from "../assets/location-arrow-solid.svg";
 
 export default function CreatePost() {
+  const [content, setContent] = useState("");
+  const [showPhotoInput, setShowPhotoInput] = useState(false);
+  const [imageUrl, setImageUrl] = useState("");
+  const [feeling, setFeeling] = useState("");
+  const [showFeelingInput, setShowFeelingInput] = useState(false);
+  const [location, setLocation] = useState("");
+  const [showLocationInput, setShowLocationInput] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [errorMsg, setErrorMsg] = useState("");
+
   return (
     <form className="bg-white/80 backdrop-blur rounded-2xl p-4 shadow-sm border border-blue-100 flex flex-col gap-3">
       <div className="flex items-center gap-3">
