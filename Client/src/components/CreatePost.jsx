@@ -18,6 +18,57 @@ export default function CreatePost() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
 
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    const trimmedContent = content.trim();
+    if (!trimmedContent || isSubmitting) return;
+
+    const extras = [
+      feeling.trim() ? `Feeling ${feeling.trim()}` : "",
+      location.trim() ? `at ${location.trim()}` : "",
+    ]
+      .filter(Boolean)
+      .join("-");
+
+    const finalContent = extras
+      ? `${trimmedContent} (${extras})`
+      : trimmedContent;
+
+    setIsSubmitting(true);
+    setErrorMsg("");
+
+    try {
+      const res = await ApiRequest("/posts", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          content: finalContent,
+          imageUrl: imageUrl.trim() || null,
+        }),
+      });
+
+      const createdPost = res?.post ?? res?.date ?? res;
+
+      setContent("");
+      setImageUrl("");
+      setFeeling("");
+      setLocation("");
+      setShowPhotoInput(false);
+      setShowFeelingInput(false);
+      setShowLocationInput(false);
+
+      if (onPostCreated && createdPost) {
+        onPostCreated(createdPost);
+      }
+    } catch (error) {
+      setErrorMsg(error?.message || "Failed to create post!");
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
   return (
     <form className="bg-white/80 backdrop-blur rounded-2xl p-4 shadow-sm border border-blue-100 flex flex-col gap-3">
       <div className="flex items-center gap-3">
