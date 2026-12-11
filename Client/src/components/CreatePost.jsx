@@ -109,6 +109,7 @@ export default function CreatePost() {
             <span>Feeling/Activity</span>
           </button>
           <button
+            onClick={() => setShowLocationInput((prev) => !prev)}
             type="button"
             className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg hover:bg-slate-100 transition cursor-pointer"
           >
