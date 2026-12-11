@@ -5,6 +5,9 @@ import defaultProfile from "../assets/Defaultgirl.png";
 import arrow from "../assets/location-arrow-solid.svg";
 
 export default function CreatePost() {
+  const { currentUser } = useContext(FormContext);
+  const activeUser = currentUser?.user ?? currentUser;
+
   const [content, setContent] = useState("");
   const [showPhotoInput, setShowPhotoInput] = useState(false);
   const [imageUrl, setImageUrl] = useState("");
