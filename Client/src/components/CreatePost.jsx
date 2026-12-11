@@ -95,7 +95,11 @@ export default function CreatePost() {
           <button
             onClick={() => setShowPhotoInput((prev) => !prev)}
             type="button"
-            className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg hover:bg-slate-100 transition cursor-pointer"
+            className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg hover:bg-slate-100 transition cursor-pointer ${
+              showFeelingInput || feeling.trim()
+                ? "bg-blue-50 text-blue-600 font-medium"
+                : ""
+            }`}
           >
             <span>🖼️</span>
             <span>Photo</span>
@@ -103,7 +107,11 @@ export default function CreatePost() {
           <button
             onClick={() => setShowFeelingInput((prev) => !prev)}
             type="button"
-            className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg hover:bg-slate-100 transition cursor-pointer"
+            className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg hover:bg-slate-100 transition cursor-pointer ${
+              showFeelingInput || feeling.trim()
+                ? "bg-blue-50 text-blue-600 font-medium"
+                : ""
+            }`}
           >
             <span>😊</span>
             <span>Feeling/Activity</span>
@@ -111,7 +119,11 @@ export default function CreatePost() {
           <button
             onClick={() => setShowLocationInput((prev) => !prev)}
             type="button"
-            className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg hover:bg-slate-100 transition cursor-pointer"
+            className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg hover:bg-slate-100 transition cursor-pointer ${
+              showFeelingInput || feeling.trim()
+                ? "bg-blue-50 text-blue-600 font-medium"
+                : ""
+            }`}
           >
             <span>📍</span>
             <span>Check In</span>
