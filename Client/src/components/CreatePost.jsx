@@ -93,6 +93,7 @@ export default function CreatePost() {
       <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-2 flex-wrap">
         <div className="flex items-center gap-1 sm:gap-3 text-xs sm:text-sm text-slate-600">
           <button
+            onClick={() => setShowPhotoInput((prev) => !prev)}
             type="button"
             className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg hover:bg-slate-100 transition cursor-pointer"
           >
