@@ -101,6 +101,7 @@ export default function CreatePost() {
             <span>Photo</span>
           </button>
           <button
+            onClick={() => setShowFeelingInput((prev) => !prev)}
             type="button"
             className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg hover:bg-slate-100 transition cursor-pointer"
           >
