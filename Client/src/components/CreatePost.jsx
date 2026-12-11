@@ -70,7 +70,10 @@ export default function CreatePost() {
   };
 
   return (
-    <form className="bg-white/80 backdrop-blur rounded-2xl p-4 shadow-sm border border-blue-100 flex flex-col gap-3">
+    <form
+      onSubmit={handleSubmit}
+      className="bg-white/80 backdrop-blur rounded-2xl p-4 shadow-sm border border-blue-100 flex flex-col gap-3"
+    >
       <div className="flex items-center gap-3">
         <img
           src={defaultProfile}
