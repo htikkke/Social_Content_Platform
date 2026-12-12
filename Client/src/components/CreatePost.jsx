@@ -115,6 +115,22 @@ export default function CreatePost() {
         </div>
       )}
 
+      {/* Optional feeling-Input && check-in Input */}
+      {(showFeelingInput || showLocationInput) && (
+        <div>
+          {showFeelingInput && (
+            <input
+              type="text"
+              value={feeling}
+              placeholder="Feeling happy, excited..."
+            />
+          )}
+          {showLocationInput && (
+            <input type="text" value={location} placeholder="Where are you?" />
+          )}
+        </div>
+      )}
+
       <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-2 flex-wrap">
         <div className="flex items-center gap-1 sm:gap-3 text-xs sm:text-sm text-slate-600">
           <button
