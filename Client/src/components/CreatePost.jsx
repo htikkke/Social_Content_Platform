@@ -123,6 +123,7 @@ export default function CreatePost() {
               type="text"
               value={feeling}
               placeholder="Feeling happy, excited..."
+              onChange={(e) => setFeeling(e.target.value)}
               className="flex-1 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 border border-slate-200 rounded-xl px-3.5 py-1.5 text-xs sm:text-sm transition"
             />
           )}
@@ -131,6 +132,7 @@ export default function CreatePost() {
               type="text"
               value={location}
               placeholder="Where are you?"
+              onChange={(e) => setLocation(e.target.value)}
               className="flex-1 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 border border-slate-200 rounded-xl px-3.5 py-1.5 text-xs sm:text-sm transition"
             />
           )}
