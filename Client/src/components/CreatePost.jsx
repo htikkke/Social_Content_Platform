@@ -138,6 +138,10 @@ export default function CreatePost() {
           )}
         </div>
       )}
+      {/* error-msg */}
+      {errorMsg && (
+        <p className="text-xs font-medium text-red-600 pl-14">{errorMsg}</p>
+      )}
 
       <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-2 flex-wrap">
         <div className="flex items-center gap-1 sm:gap-3 text-xs sm:text-sm text-slate-600">
