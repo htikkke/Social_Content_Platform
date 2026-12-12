@@ -117,16 +117,22 @@ export default function CreatePost() {
 
       {/* Optional feeling-Input && check-in Input */}
       {(showFeelingInput || showLocationInput) && (
-        <div>
+        <div className="flex flex-col sm:flex-row gap-2 pl-14">
           {showFeelingInput && (
             <input
               type="text"
               value={feeling}
               placeholder="Feeling happy, excited..."
+              className="flex-1 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 border border-slate-200 rounded-xl px-3.5 py-1.5 text-xs sm:text-sm transition"
             />
           )}
           {showLocationInput && (
-            <input type="text" value={location} placeholder="Where are you?" />
+            <input
+              type="text"
+              value={location}
+              placeholder="Where are you?"
+              className="flex-1 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 border border-slate-200 rounded-xl px-3.5 py-1.5 text-xs sm:text-sm transition"
+            />
           )}
         </div>
       )}
