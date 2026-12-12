@@ -90,6 +90,18 @@ export default function CreatePost() {
         />
       </div>
 
+      {/* optional photo-url input */}
+      {showPhotoInput && (
+        <div>
+          <input
+            type="text"
+            value={imageUrl}
+            placeholder="Paste image URL (https://...)"
+          />
+          {imageUrl.trim() && <img src={imageUrl.trim()} alt="Post Preview" />}
+        </div>
+      )}
+
       <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-2 flex-wrap">
         <div className="flex items-center gap-1 sm:gap-3 text-xs sm:text-sm text-slate-600">
           <button
