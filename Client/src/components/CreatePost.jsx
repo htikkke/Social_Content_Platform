@@ -96,15 +96,21 @@ export default function CreatePost() {
           <input
             type="text"
             value={imageUrl}
+            onChange={(e) => setImageUrl(e.target.value)}
             placeholder="Paste image URL (https://...)"
             className="w-full bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 border border-slate-200 rounded-xl px-3.5 py-2 text-xs sm:text-sm transition"
           />
           {imageUrl.trim() && (
-            <img
-              src={imageUrl.trim()}
-              alt="Post Preview"
-              className="max-h-48 w-full object-cover rounded-xl border border-slate-200"
-            />
+            <div className="mt-2">
+              <img
+                src={imageUrl.trim()}
+                alt="Preview"
+                onError={() =>
+                  console.log("Preview image failed to load:", imageUrl)
+                }
+                className="w-full max-h-56 object-cover rounded-xl border border-slate-200"
+              />
+            </div>
           )}
         </div>
       )}
