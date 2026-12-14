@@ -13,6 +13,8 @@ export default function App() {
   const [currentUser, setCurrentUser] = useState(null);
   // state for posts
   const [posts, setPosts] = useState([]);
+  const [postsLoading, setPostsLoading] = useState(true);
+  const [postsError, setPostsError] = useState("");
 
   const addPost = (newPost) => {
     setPosts((prev) => [newPost, ...prev]);
@@ -70,6 +72,10 @@ export default function App() {
         handleProfileClick,
         posts,
         addPost,
+        postsLoading,
+        setPostsLoading,
+        postsError,
+        setPostsError,
       }}
     >
       <Routes>
