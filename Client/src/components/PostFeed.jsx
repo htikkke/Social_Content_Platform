@@ -23,6 +23,12 @@ export default function PostFeed() {
           {postsError}
         </div>
       )}
+      {/* No-post */}
+      {!postsLoading && !postsError && (!posts || posts.length === 0) && (
+        <div className="bg-white/80 backdrop-blur rounded-2xl p-6 text-center text-sm text-slate-500 border border-blue-100 shadow-sm">
+          No posts yet. Be the first to share something!
+        </div>
+      )}
     </section>
   );
 }
