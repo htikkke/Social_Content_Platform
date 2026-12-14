@@ -5,9 +5,10 @@ import defaultProfile from "../assets/Defaultgirl.png";
 import arrow from "../assets/location-arrow-solid.svg";
 
 export default function CreatePost() {
-  const { currentUser } = useContext(FormContext);
+  const { currentUser, posts, addPost } = useContext(FormContext);
   const activeUser = currentUser?.user ?? currentUser;
 
+  // States for create new post
   const [content, setContent] = useState("");
   const [showPhotoInput, setShowPhotoInput] = useState(false);
   const [imageUrl, setImageUrl] = useState("");
@@ -49,7 +50,7 @@ export default function CreatePost() {
         }),
       });
 
-      const createdPost = res?.post ?? res?.date ?? res;
+      const createdPost = res?.post ?? res?.data ?? res;
 
       setContent("");
       setImageUrl("");
@@ -59,8 +60,8 @@ export default function CreatePost() {
       setShowFeelingInput(false);
       setShowLocationInput(false);
 
-      if (onPostCreated && createdPost) {
-        onPostCreated(createdPost);
+      if (createdPost) {
+        addPost?.(createdPost);
       }
     } catch (error) {
       setErrorMsg(error?.message || "Failed to create post!");

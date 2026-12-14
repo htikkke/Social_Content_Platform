@@ -68,6 +68,8 @@ export default function App() {
         currentUser,
         setCurrentUser,
         handleProfileClick,
+        posts,
+        addPost,
       }}
     >
       <Routes>
