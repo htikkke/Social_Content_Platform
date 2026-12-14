@@ -1,3 +1,5 @@
+import { useContext } from "react";
+import { FormContext } from "../context/FormContext";
 import CreatePost from "./CreatePost";
 import PostCard from "./PostCard";
 

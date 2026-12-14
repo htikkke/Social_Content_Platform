@@ -11,7 +11,7 @@ export default function App() {
   const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState("home");
   const [currentUser, setCurrentUser] = useState(null);
-  // state for posts
+  // states for posts
   const [posts, setPosts] = useState([]);
   const [postsLoading, setPostsLoading] = useState(true);
   const [postsError, setPostsError] = useState("");
