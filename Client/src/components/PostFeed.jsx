@@ -11,9 +11,16 @@ export default function PostFeed() {
       className="col-span-1 lg:col-span-7 lg:h-full lg:min-h-0 flex flex-col gap-4 lg:overflow-y-auto pr-1 scroll-m-1"
     >
       <CreatePost />
+      {/* Loading  */}
       {postsLoading && (
         <div className="bg-white/80 backdrop-blur rounded-2xl p-6 text-center text-sm text-slate-500 border border-blue-100 shadow-sm">
           Loading posts...
+        </div>
+      )}
+      {/* Error */}
+      {!postsLoading && postsError && (
+        <div className="bg-red-50 rounded-2xl p-6 text-center text-sm text-red-600 border border-red-200">
+          {postsError}
         </div>
       )}
     </section>
