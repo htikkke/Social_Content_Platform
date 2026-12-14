@@ -4,6 +4,7 @@ import CreatePost from "./CreatePost";
 import PostCard from "./PostCard";
 
 export default function PostFeed() {
+  const { posts, postsLoading, postsError } = useContext(FormContext);
   return (
     <section
       aria-label="Post feed"
