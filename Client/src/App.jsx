@@ -8,9 +8,15 @@ import Login from "./pages/Login";
 import Profile from "./pages/Profile";
 
 export default function App() {
+  const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState("home");
   const [currentUser, setCurrentUser] = useState(null);
-  const navigate = useNavigate();
+  // state for posts
+  const [posts, setPosts] = useState([]);
+
+  const addPost = (newPost) => {
+    setPosts((prev) => [newPost, ...prev]);
+  };
 
   const handleProfileClick = () => {
     setActiveTab("profile");
