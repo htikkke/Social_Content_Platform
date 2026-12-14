@@ -29,6 +29,12 @@ export default function PostFeed() {
           No posts yet. Be the first to share something!
         </div>
       )}
+      {/* Post-feed */}
+      {!postsLoading &&
+        !postsError &&
+        posts?.map((post, index) => (
+          <PostCard key={post.id ?? post._id ?? index} post={post} />
+        ))}
     </section>
   );
 }
