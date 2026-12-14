@@ -4,6 +4,12 @@ import earthIcon from "../assets/earth-americas-solid.svg";
 export default function PostCard({ post }) {
   if (!post) return null;
 
+  const authorName =
+    post.author?.username ??
+    post.user?.username ??
+    post.username ??
+    "Anonymous";
+
   return (
     <article className="bg-white/80 backdrop-blur rounded-2xl p-4 shadow-sm border border-blue-100 flex flex-col gap-3">
       <header className="flex items-center justify-between">
