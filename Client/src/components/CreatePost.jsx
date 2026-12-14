@@ -5,7 +5,7 @@ import defaultProfile from "../assets/Defaultgirl.png";
 import arrow from "../assets/location-arrow-solid.svg";
 
 export default function CreatePost() {
-  const { currentUser, posts, addPost } = useContext(FormContext);
+  const { currentUser, addPost } = useContext(FormContext);
   const activeUser = currentUser?.user ?? currentUser;
 
   // States for create new post

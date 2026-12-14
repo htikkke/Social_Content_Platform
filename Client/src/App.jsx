@@ -29,7 +29,7 @@ export default function App() {
       navigate("/login");
     }
   };
-
+  //  To fetch currentUser
   useEffect(() => {
     let isMounted = true;
     async function fetchCurrentUser() {
@@ -54,6 +54,7 @@ export default function App() {
   }, [navigate]);
 
   const location = useLocation();
+  // To fetch currentTab
   useEffect(() => {
     if (location.pathname === "/home") {
       setActiveTab("home");
@@ -61,6 +62,37 @@ export default function App() {
       setActiveTab("profile");
     }
   }, [location.pathname, setActiveTab]);
+
+  // To fetch all posts for postFeed
+  useEffect(() => {
+    let isMounted = true;
+
+    async function fetchPosts() {
+      setPostsLoading(true);
+      setPostsError("");
+      try {
+        const res = await ApiRequest("/posts");
+        if (!isMounted) return;
+
+        const postList = Array.isArray(res)
+          ? res
+          : (res?.posts ?? res?.data ?? []);
+
+        setPosts(postList);
+      } catch (err) {
+        if (!isMounted) return;
+        setPostsError(err?.message || "Failed to load posts.");
+      } finally {
+        if (isMounted) {
+          setPostsLoading(false);
+        }
+      }
+    }
+    fetchPosts();
+    return () => {
+      isMounted = false;
+    };
+  }, []);
 
   return (
     <FormContext.Provider
