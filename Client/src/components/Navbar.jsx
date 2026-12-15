@@ -78,9 +78,11 @@ export default function Navbar() {
           />
           <button
             type="button"
+            onClick={onLogOutClick}
+            disabled={isLoggingOut}
             className="bg-white text-primary-blue hover:bg-white/90 font-semibold text-sm px-4 py-1.5 rounded-full transition cursor-pointer flex items-center gap-2"
           >
-            <span>Logout</span>
+            <span>{isLoggingOut ? "Logging out..." : "Logout"}</span>
             <img
               src={logoutIcon}
               alt="Logout"
