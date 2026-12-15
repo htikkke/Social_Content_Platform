@@ -22,16 +22,16 @@ export default function PostCard({ post }) {
       <header className="flex items-center justify-between">
         <div className="flex items-center gap-3">
           <img
-            src={defaultProfile}
+            src={post.author?.avatar || post.user?.avatar || defaultProfile}
             alt="User profile"
             className="w-11 h-11 rounded-full object-cover border-2 border-white/80 shrink-0 cursor-pointer hover:border-primary-blue"
           />
           <div className="flex flex-col items-start">
             <p className="text-sm font-semibold text-slate-900 leading-tight">
-              Name
+              {authorName}
             </p>
             <div className="flex items-center gap-1.5 text-xs text-slate-500 mt-0.5">
-              <span>2 hours ago</span>
+              <span>{formattedTime}</span>
               <span>•</span>
               <img
                 src={earthIcon}
