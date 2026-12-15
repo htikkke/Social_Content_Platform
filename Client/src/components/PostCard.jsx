@@ -52,7 +52,11 @@ export default function PostCard({ post }) {
       </header>
 
       <div className="flex flex-col gap-2.5">
-        <p className="text-sm text-slate-700 leading-relaxed">Post article</p>
+        {bodyText && (
+          <p className="text-sm text-slate-700 leading-relaxed whitespace-pre-line">
+            {bodyText}
+          </p>
+        )}
         <img
           src={post}
           alt="Post attachment"
