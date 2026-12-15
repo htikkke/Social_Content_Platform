@@ -1,4 +1,4 @@
-import { useContext } from "react";
+import { useContext, useState } from "react";
 import { FormContext } from "../context/FormContext";
 import defaultProfile from "../assets/Defaultgirl.png";
 import homeIcon from "../assets/house-solid.svg";
@@ -6,8 +6,14 @@ import profileIcon from "../assets/user-solid.svg";
 import logoutIcon from "../assets/logout.png";
 
 export default function Navbar() {
-  const { activeTab, setActiveTab, currentUser, handleProfileClick } =
-    useContext(FormContext);
+  const {
+    activeTab,
+    setActiveTab,
+    currentUser,
+    handleProfileClick,
+    handleLogout,
+  } = useContext(FormContext);
+  const [isLoggingOut, setIsLoggingOut] = useState(false);
 
   return (
     <header className="sticky top-0 z-20 bg-vibrant-blue px-4 sm:px-6 py-3 shadow-md">
