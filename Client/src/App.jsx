@@ -29,6 +29,21 @@ export default function App() {
       navigate("/login");
     }
   };
+
+  // LogOut
+  const handleLogOut = async () => {
+    try {
+      await ApiRequest("/auth/logout", {
+        method: "POST",
+      });
+    } catch (error) {
+      console.warn("Logout request warning:", error);
+    } finally {
+      setCurrentUser(null);
+      setActiveTab("home");
+      navigate("/login", { replace: true });
+    }
+  };
   //  To fetch currentUser
   useEffect(() => {
     let isMounted = true;
@@ -108,6 +123,7 @@ export default function App() {
         setPostsLoading,
         postsError,
         setPostsError,
+        handleLogOut,
       }}
     >
       <Routes>
