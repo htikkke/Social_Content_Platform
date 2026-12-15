@@ -15,6 +15,16 @@ export default function Navbar() {
   } = useContext(FormContext);
   const [isLoggingOut, setIsLoggingOut] = useState(false);
 
+  const onLogOutClick = async () => {
+    if (isLoggingOut) return;
+    setIsLoggingOut(true);
+    try {
+      await handleLogout();
+    } finally {
+      setIsLoggingOut(false);
+    }
+  };
+
   return (
     <header className="sticky top-0 z-20 bg-vibrant-blue px-4 sm:px-6 py-3 shadow-md">
       <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
