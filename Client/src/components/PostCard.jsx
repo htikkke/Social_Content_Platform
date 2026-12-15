@@ -10,10 +10,13 @@ export default function PostCard({ post }) {
     post.user?.username ??
     post.username ??
     "Anonymous";
-
+  // Text and img for post
   const bodyText = post.content ?? post.message ?? "";
   const imgSrc = post.imageUrl ?? post.image_url ?? "";
-
+  // Upload Time
+  const formattedTime = post.createdAt
+    ? new Date(post.createdAt).toLocaleString()
+    : "Just now";
   return (
     <article className="bg-white/80 backdrop-blur rounded-2xl p-4 shadow-sm border border-blue-100 flex flex-col gap-3">
       <header className="flex items-center justify-between">
