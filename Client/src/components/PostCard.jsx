@@ -57,11 +57,13 @@ export default function PostCard({ post }) {
             {bodyText}
           </p>
         )}
-        <img
-          src={post}
-          alt="Post attachment"
-          className="w-full max-h-96 object-cover rounded-xl"
-        />
+        {imgSrc && (
+          <img
+            src={imgSrc}
+            alt="Post attachment"
+            className="w-full max-h-96 object-cover rounded-xl"
+          />
+        )}
       </div>
 
       <footer className="pt-2.5 border-t border-slate-100 flex items-center justify-between gap-1 text-xs sm:text-sm font-medium text-slate-600">
