@@ -1,3 +1,4 @@
+import { useState } from "react";
 import defaultProfile from "../assets/Defaultgirl.png";
 import earthIcon from "../assets/earth-americas-solid.svg";
 
