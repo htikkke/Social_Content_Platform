@@ -11,7 +11,7 @@ export default function Navbar() {
     setActiveTab,
     currentUser,
     handleProfileClick,
-    handleLogout,
+    handleLogOut,
   } = useContext(FormContext);
   const [isLoggingOut, setIsLoggingOut] = useState(false);
 
@@ -19,7 +19,7 @@ export default function Navbar() {
     if (isLoggingOut) return;
     setIsLoggingOut(true);
     try {
-      await handleLogout();
+      await handleLogOut();
     } finally {
       setIsLoggingOut(false);
     }
