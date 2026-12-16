@@ -8,13 +8,13 @@ const postRoutes = require("./routes/posts.routes");
 const commentsRoutes = require("./routes/comments.routes");
 
 const app = express();
-app.use(express.json());
 app.use(
   cors({
     origin: "http://localhost:5173",
     credentials: true,
   }),
 );
+app.use(express.json());
 app.use(cookieParser());
 app.use("/auth", authRoutes);
 app.use("/users", userRoutes);

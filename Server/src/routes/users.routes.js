@@ -54,23 +54,34 @@ router.patch("/:id", authentication, async (req, res) => {
   const { id } = req.params;
   const { username, bio, photoUrl } = req.body;
   const userId = Number(id);
-  const trimUsername = username !== undefined ? username.trim() : undefined;
 
   if (!Number.isInteger(userId) || userId <= 0) {
     return res.status(400).json({
       msg: "User-id required.",
     });
   }
-  if (req.user.id !== userId) {
+
+  if (!req.user || req.user.id !== userId) {
     return res.status(403).json({
       error: "Forbidden: You can only update your own profile!",
     });
   }
-  if (username !== undefined && !trimUsername) {
-    return res.status(400).json({
-      error: "Username cannot be empty.",
-    });
+
+  let trimUsername;
+  if (username !== undefined) {
+    if (typeof username !== "string") {
+      return res.status(400).json({
+        error: "Username must be a string.",
+      });
+    }
+    trimUsername = username.trim();
+    if (!trimUsername) {
+      return res.status(400).json({
+        error: "Username cannot be empty.",
+      });
+    }
   }
+
   try {
     const existingUser = await prisma.user.findUnique({
       where: { id: userId },
@@ -81,17 +92,19 @@ router.patch("/:id", authentication, async (req, res) => {
         error: "User not found!",
       });
     }
+
     if (trimUsername && trimUsername !== existingUser.username) {
-      const usernameExits = await prisma.user.findUnique({
+      const usernameExists = await prisma.user.findUnique({
         where: { username: trimUsername },
       });
 
-      if (usernameExits) {
+      if (usernameExists) {
         return res.status(409).json({
           error: "Username is already taken!",
         });
       }
     }
+
     const updatedUser = await prisma.user.update({
       where: { id: userId },
       data: {
@@ -100,6 +113,7 @@ router.patch("/:id", authentication, async (req, res) => {
         ...(photoUrl !== undefined && { photoUrl }),
       },
     });
+
     const { password: _, ...userWithoutPassword } = updatedUser;
 
     return res.status(200).json({
@@ -107,6 +121,7 @@ router.patch("/:id", authentication, async (req, res) => {
       user: userWithoutPassword,
     });
   } catch (e) {
+    console.error("PATCH /users/:id error:", e);
     if (e.code === "P2002") {
       return res.status(409).json({
         error: "Username is already taken!",

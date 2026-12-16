@@ -7,17 +7,19 @@ const jwt = require("jsonwebtoken");
 
 // Login API
 router.post("/login", async (req, res) => {
-  const { email, password } = req.body;
+  const { identifier, password } = req.body;
 
-  if (!email || !password) {
+  if (!identifier || !password) {
     return res.status(400).json({
-      msg: "Email and Password are required.",
+      msg: "Username or Email and Password are required.",
     });
   }
 
   try {
-    const user = await prisma.user.findUnique({
-      where: { email },
+    const user = await prisma.user.findFirst({
+      where: {
+        OR: [{ email: identifier }, { username: identifier }],
+      },
     });
     if (!user) {
       return res.status(401).json({
@@ -73,7 +75,7 @@ router.post("/logout", async (req, res) => {
   }
 });
 // Restore_Login_State_API
-router.get("/", authentication, async (req, res) => {
+router.get("/me", authentication, async (req, res) => {
   try {
     return res.status(200).json({
       success: true,
