@@ -185,6 +185,57 @@ router.patch("/:id", authentication, async (req, res) => {
     });
   }
 });
+// Update like-counts
+router.patch("/:id/like", authentication, async (req, res) => {
+  const postId = Number(req.params.id);
+  const { liked } = req.body;
+
+  if (!Number.isInteger(postId) || postId <= 0) {
+    return res.status(400).json({
+      message: "Invalid post ID!",
+    });
+  }
+
+  if (typeof liked !== "boolean") {
+    return res.status(400).json({
+      message: "`Liked` must be a boolean!",
+    });
+  }
+  try {
+    const post = await prisma.post.findUnique({
+      where: { id: postId },
+      select: { id: true, likesCount: true },
+    });
+
+    if (!post) {
+      return res.status(404).json({ message: "Post not found!" });
+    }
+
+    const updatedPost = await prisma.post.update({
+      where: { id: postId },
+      data: {
+        likesCount: liked
+          ? { increment: 1 }
+          : post.likesCount > 0
+            ? { decrement: 1 }
+            : 0,
+      },
+      select: {
+        id: true,
+        likesCount: true,
+      },
+    });
+
+    return res.status(200).json({
+      message: liked ? "Post Liked!" : "Post Unliked",
+      likesCount: updatedPost.likesCount,
+    });
+  } catch (err) {
+    return res.status(500).json({
+      error: err.message,
+    });
+  }
+});
 // Delete post
 router.delete("/:id", authentication, async (req, res) => {
   const { id } = req.params;
