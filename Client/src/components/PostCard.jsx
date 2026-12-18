@@ -6,6 +6,7 @@ import earthIcon from "../assets/earth-americas-solid.svg";
 export default function PostCard({ post }) {
   if (!post) return null;
   const postId = post.id ?? post._id;
+  const initialLikes = Number(post.likesCount ?? post.likes ?? 0);
   // states for likes
   const [liked, setLiked] = useState(false);
   const [likesCount, setLikesCount] = useState(initialLikes);
