@@ -1,9 +1,13 @@
 import { useState } from "react";
+import ApiRequest from "../services/api";
 import defaultProfile from "../assets/Defaultgirl.png";
 import earthIcon from "../assets/earth-americas-solid.svg";
 
 export default function PostCard({ post }) {
   if (!post) return null;
+  // states for likes
+  const [liked, setLiked] = useState(false);
+  const [likesCount, setLikesCount] = useState(0);
 
   // Name for post
   const authorName =
