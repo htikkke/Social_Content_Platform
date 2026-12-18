@@ -106,7 +106,7 @@ export default function PostCard({ post }) {
       </div>
       {/* Like Count */}
       {likesCount > 0 && (
-        <div>
+        <div className="text-xs text-slate-500 pt-1">
           {likesCount} {likesCount === 1 ? "like" : "likes"}
         </div>
       )}
