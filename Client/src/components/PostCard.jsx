@@ -8,7 +8,7 @@ export default function PostCard({ post }) {
   const postId = post.id ?? post._id;
   // states for likes
   const [liked, setLiked] = useState(false);
-  const [likesCount, setLikesCount] = useState(0);
+  const [likesCount, setLikesCount] = useState(initialLikes);
   const [isLiking, setIsLiking] = useState(false);
 
   // Name for post
@@ -114,10 +114,12 @@ export default function PostCard({ post }) {
       <footer className="pt-2.5 border-t border-slate-100 flex items-center justify-between gap-1 text-xs sm:text-sm font-medium text-slate-600">
         <button
           type="button"
+          onClick={handleLikeClick}
+          disabled={isLiking}
           className="flex-1 flex items-center justify-center gap-1.5 py-2 rounded-lg hover:bg-slate-100 transition cursor-pointer"
         >
           <span>👍</span>
-          <span>Like</span>
+          <span>{liked ? "Liked" : "Like"}</span>
         </button>
         <button
           type="button"
