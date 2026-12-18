@@ -5,6 +5,7 @@ import earthIcon from "../assets/earth-americas-solid.svg";
 
 export default function PostCard({ post }) {
   if (!post) return null;
+  const postId = post.id ?? post._id;
   // states for likes
   const [liked, setLiked] = useState(false);
   const [likesCount, setLikesCount] = useState(0);
@@ -23,6 +24,38 @@ export default function PostCard({ post }) {
   const formattedTime = post.createdAt
     ? new Date(post.createdAt).toLocaleString()
     : "Just now";
+
+  // handle for like-process
+  const handleLikeClick = async () => {
+    if (!postId || isLiking) return;
+
+    const prevLiked = liked;
+    const prevCount = likesCount;
+    const nextLiked = !prevLiked;
+
+    setLiked(nextLiked);
+    setLikesCount((c) => (nextLiked ? c + 1 : Math.max(0, c - 1)));
+    setIsLiking(true);
+
+    try {
+      const res = await ApiRequest(`/posts/${postId}/like`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ liked: nextLiked }),
+      });
+
+      const serverLikes = res?.likesCount ?? res?.post?.likesCount;
+      if (typeof serverLikes === "number") {
+        setLikesCount(serverLikes);
+      }
+    } catch (err) {
+      setLiked(prevLiked);
+      setLikesCount(prevCount);
+      console.error("Failed to update like:", err);
+    } finally {
+      setIsLiking(false);
+    }
+  };
   return (
     <article className="bg-white/80 backdrop-blur rounded-2xl p-4 shadow-sm border border-blue-100 flex flex-col gap-3">
       <header className="flex items-center justify-between">
