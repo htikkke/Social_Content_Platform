@@ -104,6 +104,12 @@ export default function PostCard({ post }) {
           />
         )}
       </div>
+      {/* Like Count */}
+      {likesCount > 0 && (
+        <div>
+          {likesCount} {likesCount === 1 ? "like" : "likes"}
+        </div>
+      )}
 
       <footer className="pt-2.5 border-t border-slate-100 flex items-center justify-between gap-1 text-xs sm:text-sm font-medium text-slate-600">
         <button
