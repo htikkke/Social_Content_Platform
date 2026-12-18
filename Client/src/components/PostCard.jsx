@@ -8,6 +8,7 @@ export default function PostCard({ post }) {
   // states for likes
   const [liked, setLiked] = useState(false);
   const [likesCount, setLikesCount] = useState(0);
+  const [isLiking, setIsLiking] = useState(false);
 
   // Name for post
   const authorName =
