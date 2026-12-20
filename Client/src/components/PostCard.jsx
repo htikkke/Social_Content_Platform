@@ -139,6 +139,8 @@ export default function PostCard({ post }) {
         </button>
         <button
           type="button"
+          onClick={() => setShowComments((prev) => !prev)}
+          aria-expanded={showComments}
           className="flex-1 flex items-center justify-center gap-1.5 py-2 rounded-lg hover:bg-slate-100 transition cursor-pointer"
         >
           <span>💬</span>
