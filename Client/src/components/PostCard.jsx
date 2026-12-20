@@ -12,6 +12,12 @@ export default function PostCard({ post }) {
   const [liked, setLiked] = useState(false);
   const [likesCount, setLikesCount] = useState(initialLikes);
   const [isLiking, setIsLiking] = useState(false);
+  // states for comments
+  const [showComments, setShowComments] = useState(false);
+  const [comments, setComments] = useState(intialComments);
+  const [commentText, setCommentText] = useState("");
+  const [isSubmittingComment, setIsSubmittingComment] = useState(false);
+  const [commentError, setCommentError] = useState("");
   // Name for post
   const authorName =
     post.author?.username ??
