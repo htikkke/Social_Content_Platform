@@ -1,6 +1,5 @@
-import { useContext, useEffect } from "react";
+import { useContext, useEffect, useRef } from "react";
 import { FormContext } from "../context/FormContext";
-// Components Import
 import Navbar from "../components/Navbar";
 import LeftSidebar from "../components/LeftSidebar";
 import PostFeed from "../components/PostFeed";
@@ -8,11 +7,20 @@ import RightSidebar from "../components/RightSidebar";
 
 export default function Home() {
   const { fetchPosts, currentUser } = useContext(FormContext);
+  const lastFetchedUserIdRef = useRef(null);
+
+  const userId = currentUser?.id ?? currentUser?._id ?? null;
 
   useEffect(() => {
-    if (!currentUser) return;
+    if (!userId) {
+      lastFetchedUserIdRef.current = null;
+      return;
+    }
+
+    if (lastFetchedUserIdRef.current === userId) return;
+    lastFetchedUserIdRef.current = userId;
     fetchPosts();
-  }, [currentUser?.id, currentUser?._id]);
+  }, [userId, fetchPosts]);
 
   return (
     <div
