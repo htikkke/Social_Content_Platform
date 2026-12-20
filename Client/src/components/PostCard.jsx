@@ -63,6 +63,38 @@ export default function PostCard({ post }) {
       setIsLiking(false);
     }
   };
+  // handle for comment-submit
+  const handleCommentSubmit = async (e) => {
+    e.preventDefault();
+    const trimmed = commentText.trim();
+    if (!trimmed || !postId || isSubmittingComment) return;
+
+    setIsSubmittingComment(true);
+    setCommentError("");
+
+    try {
+      const res = await ApiRequest(`/posts/${postId}/comments`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ content: trimmed }),
+      });
+
+      const createdComment = res?.comment ??
+        res?.data ?? {
+          id: Date.now(),
+          content: trimmed,
+          createdAt: new Date().toISOString(),
+          author: { username: "You" },
+        };
+
+      setComments((prev) => [...prev, createdComment]);
+      setCommentText("");
+    } catch (err) {
+      setCommentError(err?.message || "Failed to post comment.");
+    } finally {
+      setIsSubmittingComment(false);
+    }
+  };
   return (
     <article className="bg-white/80 backdrop-blur rounded-2xl p-4 shadow-sm border border-blue-100 flex flex-col gap-3">
       <header className="flex items-center justify-between">
