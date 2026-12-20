@@ -79,35 +79,23 @@ export default function App() {
   }, [location.pathname, setActiveTab]);
 
   // To fetch all posts for postFeed
-  useEffect(() => {
-    let isMounted = true;
+  const fetchPosts = async () => {
+    setPostsLoading(true);
+    setPostsError("");
+    try {
+      const res = await ApiRequest("/posts");
 
-    async function fetchPosts() {
-      setPostsLoading(true);
-      setPostsError("");
-      try {
-        const res = await ApiRequest("/posts");
-        if (!isMounted) return;
+      const postList = Array.isArray(res)
+        ? res
+        : (res?.posts ?? res?.data ?? []);
 
-        const postList = Array.isArray(res)
-          ? res
-          : (res?.posts ?? res?.data ?? []);
-
-        setPosts(postList);
-      } catch (err) {
-        if (!isMounted) return;
-        setPostsError(err?.message || "Failed to load posts.");
-      } finally {
-        if (isMounted) {
-          setPostsLoading(false);
-        }
-      }
+      setPosts(postList);
+    } catch (err) {
+      setPostsError(err?.message || "Failed to load posts.");
+    } finally {
+      setPostsLoading(false);
     }
-    fetchPosts();
-    return () => {
-      isMounted = false;
-    };
-  }, []);
+  };
 
   return (
     <FormContext.Provider
@@ -124,6 +112,7 @@ export default function App() {
         postsError,
         setPostsError,
         handleLogOut,
+        fetchPosts,
       }}
     >
       <Routes>
