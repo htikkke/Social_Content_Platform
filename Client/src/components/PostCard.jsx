@@ -112,9 +112,16 @@ export default function PostCard({ post }) {
         )}
       </div>
       {/* Like Count */}
-      {likesCount > 0 && (
+      {(likesCount > 0 || comments.length > 0) && (
         <div className="text-xs text-slate-500 pt-1">
-          {likesCount} {likesCount === 1 ? "like" : "likes"}
+          <span>
+            {likesCount} {likesCount === 1 ? "like" : "likes"}
+          </span>
+          <span>
+            {comments.length > 0
+              ? `${comments.length} ${comments.length === 1 ? "comment" : "comments"}`
+              : ""}
+          </span>
         </div>
       )}
 
