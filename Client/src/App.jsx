@@ -47,22 +47,34 @@ export default function App() {
   //  To fetch currentUser
   useEffect(() => {
     let isMounted = true;
-    async function fetchCurrentUser() {
+    async function fetchCurrentUserAndPosts() {
       try {
         const res = await ApiRequest("/auth/me");
-        console.log("AUTH ME RESPONSE:", res);
-        console.log("CURRENT USER:", res?.user);
         if (!isMounted) return;
         setCurrentUser(res?.user ?? res);
+        // posts
+        setPostsLoading(true);
+        setPostsError("");
+        const postsResponse = await ApiRequest("/posts");
+        if (isMounted) return;
+        const postList = Array.isArray(postsResponse)
+          ? postsResponse
+          : (postsResponse?.posts ?? postsResponse?.data ?? []);
+        setPosts(postList);
       } catch (err) {
         if (!isMounted) return;
         setCurrentUser(null);
+        setPosts([]);
         if (err?.status === 401) {
           navigate("/login", { replace: true });
         }
+      } finally {
+        if (isMounted) {
+          setPostsLoading(false);
+        }
       }
     }
-    fetchCurrentUser();
+    fetchCurrentUserAndPosts();
     return () => {
       isMounted = false;
     };
