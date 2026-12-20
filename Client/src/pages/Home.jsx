@@ -1,4 +1,4 @@
-import { useContext } from "react";
+import { useContext, useEffect } from "react";
 import { FormContext } from "../context/FormContext";
 // Components Import
 import Navbar from "../components/Navbar";
@@ -7,7 +7,12 @@ import PostFeed from "../components/PostFeed";
 import RightSidebar from "../components/RightSidebar";
 
 export default function Home() {
-  const { currentUser } = useContext(FormContext);
+  const { fetchPosts, currentUser } = useContext(FormContext);
+
+  useEffect(() => {
+    if (!currentUser) return;
+    fetchPosts();
+  }, [currentUser?.id, currentUser?._id]);
 
   return (
     <div
