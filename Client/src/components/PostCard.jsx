@@ -143,7 +143,7 @@ export default function PostCard({ post }) {
           />
         )}
       </div>
-      {/* Like Count */}
+      {/* Like Count and Comment Count */}
       {(likesCount > 0 || comments.length > 0) && (
         <div className="text-xs text-slate-500 pt-1">
           <span>
@@ -156,7 +156,6 @@ export default function PostCard({ post }) {
           </span>
         </div>
       )}
-
       <footer className="pt-2.5 border-t border-slate-100 flex items-center justify-between gap-1 text-xs sm:text-sm font-medium text-slate-600">
         <button
           type="button"
@@ -197,6 +196,31 @@ export default function PostCard({ post }) {
           <span>Share</span>
         </button>
       </footer>
+      {showComments && (
+        <section aria-label="Comments">
+          <div>
+            {comments.length === 0 ? (
+              <p>No Comments yet.</p>
+            ) : (
+              comments.map((comment, idx) => {
+                const commentAuthor =
+                  comment.author?.username ??
+                  comment.user?.username ??
+                  comment.username ??
+                  "User";
+                const commentBody = comment.content ?? comment.text ?? "";
+
+                return (
+                  <div>
+                    <p>{commentAuthor}</p>
+                    <p>{commentBody}</p>
+                  </div>
+                );
+              })
+            )}
+          </div>
+        </section>
+      )}
     </article>
   );
 }
