@@ -19,6 +19,8 @@ export default function PostCard({ post }) {
   const [commentText, setCommentText] = useState("");
   const [isSubmittingComment, setIsSubmittingComment] = useState(false);
   const [commentError, setCommentError] = useState("");
+  const [isLoadingComments, setIsLoadingComments] = useState(false);
+  const [hasLoadedComments, setHasLoadedComments] = useState(false);
   // Name for post
   const authorName =
     post.author?.username ??
@@ -146,7 +148,7 @@ export default function PostCard({ post }) {
       </div>
       {/* Like Count and Comment Count */}
       {(likesCount > 0 || comments.length > 0) && (
-        <div className="text-xs text-slate-500 pt-1">
+        <div className="flex items-center justify-between text-xs text-slate-500 pt-1">
           <span>
             {likesCount} {likesCount === 1 ? "like" : "likes"}
           </span>
