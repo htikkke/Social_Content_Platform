@@ -239,6 +239,8 @@ export default function PostCard({ post }) {
           >
             <input
               type="text"
+              value={commentText}
+              onChange={(e) => setCommentText(e.target.value)}
               placeholder="Write a comment..."
               className="flex-1 text-sm bg-slate-100/80 border border-slate-200 rounded-xl px-3 py-2 focus:outline-none focus:border-blue-400"
             />
