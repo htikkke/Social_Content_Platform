@@ -197,10 +197,13 @@ export default function PostCard({ post }) {
         </button>
       </footer>
       {showComments && (
-        <section aria-label="Comments">
-          <div>
+        <section
+          aria-label="Comments"
+          className="pt-2.5 border-t border-slate-100 flex flex-col gap-3"
+        >
+          <div className="flex flex-col gap-2 max-h-60 overflow-y-auto pr-1">
             {comments.length === 0 ? (
-              <p>No Comments yet.</p>
+              <p className="text-xs text-slate-400">No Comments yet.</p>
             ) : (
               comments.map((comment, idx) => {
                 const commentAuthor =
@@ -211,9 +214,16 @@ export default function PostCard({ post }) {
                 const commentBody = comment.content ?? comment.text ?? "";
 
                 return (
-                  <div>
-                    <p>{commentAuthor}</p>
-                    <p>{commentBody}</p>
+                  <div
+                    key={comment.id ?? comment._id ?? idx}
+                    className="bg-slate-50 rounded-xl px-3 py-2 text-xs sm:text-sm"
+                  >
+                    <p className="font-semibold text-slate-800">
+                      {commentAuthor}
+                    </p>
+                    <p className="text-slate-700 whitespace-pre-line mt-0.5">
+                      {commentBody}
+                    </p>
                   </div>
                 );
               })
