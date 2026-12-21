@@ -233,9 +233,16 @@ export default function PostCard({ post }) {
           {commentError && (
             <p className="text-xs text-red-600">{commentError}</p>
           )}
-          <form>
-            <input type="text" placeholder="Write a comment..." />
-            <button type="submit">
+          <form className="flex items-center gap-2">
+            <input
+              type="text"
+              placeholder="Write a comment..."
+              className="flex-1 text-sm bg-slate-100/80 border border-slate-200 rounded-xl px-3 py-2 focus:outline-none focus:border-blue-400"
+            />
+            <button
+              type="submit"
+              className="px-3.5 py-2 rounded-xl bg-blue-600 text-white text-xs sm:text-sm font-medium hover:bg-blue-700 transition cursor-pointer disabled:opacity-50"
+            >
               {isSubmittingComment ? "Posting..." : "Post"}
             </button>
           </form>
