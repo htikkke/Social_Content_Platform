@@ -241,11 +241,13 @@ export default function PostCard({ post }) {
               type="text"
               value={commentText}
               onChange={(e) => setCommentText(e.target.value)}
+              disabled={isSubmittingComment}
               placeholder="Write a comment..."
               className="flex-1 text-sm bg-slate-100/80 border border-slate-200 rounded-xl px-3 py-2 focus:outline-none focus:border-blue-400"
             />
             <button
               type="submit"
+              disabled={isSubmittingComment || !commentText.trim()}
               className="px-3.5 py-2 rounded-xl bg-blue-600 text-white text-xs sm:text-sm font-medium hover:bg-blue-700 transition cursor-pointer disabled:opacity-50"
             >
               {isSubmittingComment ? "Posting..." : "Post"}
