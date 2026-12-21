@@ -119,6 +119,15 @@ export default function PostCard({ post }) {
       setIsLoadingComments(false);
     }
   };
+  // To toggle comments
+  const handleToggleComments = () => {
+    const nextShow = !showComments;
+    setShowComments(nextShow);
+
+    if (nextShow && !hasLoadedComments) {
+      fetchComments();
+    }
+  };
   return (
     <article className="bg-white/80 backdrop-blur rounded-2xl p-4 shadow-sm border border-blue-100 flex flex-col gap-3">
       <header className="flex items-center justify-between">
