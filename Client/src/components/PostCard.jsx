@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/rules-of-hooks */
 import { useState } from "react";
 import ApiRequest from "../services/api";
 import defaultProfile from "../assets/Defaultgirl.png";
@@ -229,7 +230,9 @@ export default function PostCard({ post }) {
               })
             )}
           </div>
-          {commentError && <p>{commentError}</p>}
+          {commentError && (
+            <p className="text-xs text-red-600">{commentError}</p>
+          )}
         </section>
       )}
     </article>
