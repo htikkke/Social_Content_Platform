@@ -98,6 +98,27 @@ export default function PostCard({ post }) {
       setIsSubmittingComment(false);
     }
   };
+  // To fetch all comments
+  const fetchComments = async () => {
+    if (!postId || isLoadingComments) return;
+
+    setIsLoadingComments(true);
+    setCommentError("");
+
+    try {
+      const res = await ApiRequest(`/posts/${postId}/comments`);
+      const list = Array.isArray(res)
+        ? res
+        : (res?.comments ?? res?.data ?? []);
+
+      setComments(list);
+      setHasLoadedComments(true);
+    } catch (err) {
+      setCommentError(err?.message || "Failed to load comments.");
+    } finally {
+      setIsLoadingComments(false);
+    }
+  };
   return (
     <article className="bg-white/80 backdrop-blur rounded-2xl p-4 shadow-sm border border-blue-100 flex flex-col gap-3">
       <header className="flex items-center justify-between">
