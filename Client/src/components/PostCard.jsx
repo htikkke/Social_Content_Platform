@@ -229,6 +229,7 @@ export default function PostCard({ post }) {
               })
             )}
           </div>
+          {commentError && <p>{commentError}</p>}
         </section>
       )}
     </article>
