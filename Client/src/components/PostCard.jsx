@@ -233,6 +233,12 @@ export default function PostCard({ post }) {
           {commentError && (
             <p className="text-xs text-red-600">{commentError}</p>
           )}
+          <form>
+            <input type="text" placeholder="Write a comment..." />
+            <button type="submit">
+              {isSubmittingComment ? "Posting..." : "Post"}
+            </button>
+          </form>
         </section>
       )}
     </article>
