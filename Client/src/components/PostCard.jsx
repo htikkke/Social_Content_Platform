@@ -235,8 +235,10 @@ export default function PostCard({ post }) {
           className="pt-2.5 border-t border-slate-100 flex flex-col gap-3"
         >
           <div className="flex flex-col gap-2 max-h-60 overflow-y-auto pr-1">
-            {comments.length === 0 ? (
-              <p className="text-xs text-slate-400">No Comments yet.</p>
+            {isLoadingComments ? (
+              <p className="text-xs text-slate-400">Loading comments...</p>
+            ) : comments.length === 0 ? (
+              <p className="text-xs text-slate-400">No comments yet.</p>
             ) : (
               comments.map((comment, idx) => {
                 const commentAuthor =
@@ -245,7 +247,6 @@ export default function PostCard({ post }) {
                   comment.username ??
                   "User";
                 const commentBody = comment.content ?? comment.text ?? "";
-
                 return (
                   <div
                     key={comment.id ?? comment._id ?? idx}
