@@ -8,28 +8,33 @@ export default function PostCard({ post }) {
   if (!post) return null;
   const postId = post.id ?? post._id;
   const initialLikes = Number(post.likesCount ?? post.likes ?? 0);
-  const intialComments = Array.isArray(post.comments) ? post.comments : [];
+  const initialComments = Array.isArray(post.comments) ? post.comments : [];
+
   // states for likes
   const [liked, setLiked] = useState(false);
   const [likesCount, setLikesCount] = useState(initialLikes);
   const [isLiking, setIsLiking] = useState(false);
+
   // states for comments
   const [showComments, setShowComments] = useState(false);
-  const [comments, setComments] = useState(intialComments);
+  const [comments, setComments] = useState(initialComments);
   const [commentText, setCommentText] = useState("");
   const [isSubmittingComment, setIsSubmittingComment] = useState(false);
   const [commentError, setCommentError] = useState("");
   const [isLoadingComments, setIsLoadingComments] = useState(false);
   const [hasLoadedComments, setHasLoadedComments] = useState(false);
+
   // Name for post
   const authorName =
     post.author?.username ??
     post.user?.username ??
     post.username ??
     "Anonymous";
+
   // Text and img for post
   const bodyText = post.content ?? post.message ?? "";
   const imgSrc = post.imageUrl ?? post.image_url ?? "";
+
   // Upload Time
   const formattedTime = post.createdAt
     ? new Date(post.createdAt).toLocaleString()
@@ -66,6 +71,39 @@ export default function PostCard({ post }) {
       setIsLiking(false);
     }
   };
+
+  // To fetch all comments
+  const fetchComments = async () => {
+    if (!postId || isLoadingComments) return;
+
+    setIsLoadingComments(true);
+    setCommentError("");
+
+    try {
+      const res = await ApiRequest(`/posts/${postId}/comments`);
+      const list = Array.isArray(res)
+        ? res
+        : (res?.comments ?? res?.data ?? []);
+
+      setComments(list);
+      setHasLoadedComments(true);
+    } catch (err) {
+      setCommentError(err?.message || "Failed to load comments.");
+    } finally {
+      setIsLoadingComments(false);
+    }
+  };
+
+  // To toggle comments
+  const handleToggleComments = () => {
+    const nextShow = !showComments;
+    setShowComments(nextShow);
+
+    if (nextShow && !hasLoadedComments) {
+      fetchComments();
+    }
+  };
+
   // handle for comment-submit
   const handleCommentSubmit = async (e) => {
     e.preventDefault();
@@ -90,7 +128,8 @@ export default function PostCard({ post }) {
           author: { username: "You" },
         };
 
-      setComments((prev) => [...prev, createdComment]);
+      setComments((prev) => [createdComment, ...prev]);
+      setHasLoadedComments(true);
       setCommentText("");
     } catch (err) {
       setCommentError(err?.message || "Failed to post comment.");
@@ -98,36 +137,7 @@ export default function PostCard({ post }) {
       setIsSubmittingComment(false);
     }
   };
-  // To fetch all comments
-  const fetchComments = async () => {
-    if (!postId || isLoadingComments) return;
 
-    setIsLoadingComments(true);
-    setCommentError("");
-
-    try {
-      const res = await ApiRequest(`/posts/${postId}/comments`);
-      const list = Array.isArray(res)
-        ? res
-        : (res?.comments ?? res?.data ?? []);
-
-      setComments(list);
-      setHasLoadedComments(true);
-    } catch (err) {
-      setCommentError(err?.message || "Failed to load comments.");
-    } finally {
-      setIsLoadingComments(false);
-    }
-  };
-  // To toggle comments
-  const handleToggleComments = () => {
-    const nextShow = !showComments;
-    setShowComments(nextShow);
-
-    if (nextShow && !hasLoadedComments) {
-      fetchComments();
-    }
-  };
   return (
     <article className="bg-white/80 backdrop-blur rounded-2xl p-4 shadow-sm border border-blue-100 flex flex-col gap-3">
       <header className="flex items-center justify-between">
@@ -176,6 +186,7 @@ export default function PostCard({ post }) {
           />
         )}
       </div>
+
       {/* Like Count and Comment Count */}
       {(likesCount > 0 || comments.length > 0) && (
         <div className="flex items-center justify-between text-xs text-slate-500 pt-1">
@@ -189,6 +200,7 @@ export default function PostCard({ post }) {
           </span>
         </div>
       )}
+
       <footer className="pt-2.5 border-t border-slate-100 flex items-center justify-between gap-1 text-xs sm:text-sm font-medium text-slate-600">
         <button
           type="button"
@@ -208,9 +220,10 @@ export default function PostCard({ post }) {
           </span>
           <span>{liked ? "Liked" : "Like"}</span>
         </button>
+
         <button
           type="button"
-          onClick={() => setShowComments((prev) => !prev)}
+          onClick={handleToggleComments}
           aria-expanded={showComments}
           className={`flex-1 flex items-center justify-center gap-1.5 py-2 rounded-lg transition cursor-pointer ${
             showComments
@@ -221,6 +234,7 @@ export default function PostCard({ post }) {
           <span>💬</span>
           <span>Comment</span>
         </button>
+
         <button
           type="button"
           className="flex-1 flex items-center justify-center gap-1.5 py-2 rounded-lg hover:bg-slate-100 transition cursor-pointer"
@@ -229,6 +243,7 @@ export default function PostCard({ post }) {
           <span>Share</span>
         </button>
       </footer>
+
       {showComments && (
         <section
           aria-label="Comments"
@@ -247,6 +262,7 @@ export default function PostCard({ post }) {
                   comment.username ??
                   "User";
                 const commentBody = comment.content ?? comment.text ?? "";
+
                 return (
                   <div
                     key={comment.id ?? comment._id ?? idx}
@@ -263,9 +279,11 @@ export default function PostCard({ post }) {
               })
             )}
           </div>
+
           {commentError && (
             <p className="text-xs text-red-600">{commentError}</p>
           )}
+
           <form
             onSubmit={handleCommentSubmit}
             className="flex items-center gap-2"
