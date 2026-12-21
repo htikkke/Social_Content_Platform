@@ -233,7 +233,10 @@ export default function PostCard({ post }) {
           {commentError && (
             <p className="text-xs text-red-600">{commentError}</p>
           )}
-          <form className="flex items-center gap-2">
+          <form
+            onSubmit={handleCommentSubmit}
+            className="flex items-center gap-2"
+          >
             <input
               type="text"
               placeholder="Write a comment..."
