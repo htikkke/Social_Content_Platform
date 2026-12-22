@@ -200,7 +200,7 @@ export default function PostCard({ post }) {
           </span>
         </div>
       )}
-
+      {/* Like,share and comment buttons */}
       <footer className="pt-2.5 border-t border-slate-100 flex items-center justify-between gap-1 text-xs sm:text-sm font-medium text-slate-600">
         <button
           type="button"
@@ -243,7 +243,7 @@ export default function PostCard({ post }) {
           <span>Share</span>
         </button>
       </footer>
-
+      {/* Show other comments */}
       {showComments && (
         <section
           aria-label="Comments"
@@ -279,11 +279,11 @@ export default function PostCard({ post }) {
               })
             )}
           </div>
-
+          {/* Show comment error */}
           {commentError && (
             <p className="text-xs text-red-600">{commentError}</p>
           )}
-
+          {/* Comment-input */}
           <form
             onSubmit={handleCommentSubmit}
             className="flex items-center gap-2"
