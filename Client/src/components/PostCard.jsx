@@ -9,6 +9,7 @@ export default function PostCard({ post }) {
   const postId = post.id ?? post._id;
   const initialLikes = Number(post.likesCount ?? post.likes ?? 0);
   const initialComments = Array.isArray(post.comments) ? post.comments : [];
+  const initialsShare = Number(post.sharesCount ?? post.shares ?? 0);
 
   // states for likes
   const [liked, setLiked] = useState(false);
@@ -25,7 +26,7 @@ export default function PostCard({ post }) {
   const [hasLoadedComments, setHasLoadedComments] = useState(false);
 
   // states for share
-  const [sharesCount, setShareCount] = useState(0);
+  const [sharesCount, setShareCount] = useState(initialsShare);
   const [isSharing, setIsSharing] = useState(false);
   const [shareFeedback, setShareFeedback] = useState("");
 
