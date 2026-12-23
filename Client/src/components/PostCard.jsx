@@ -24,6 +24,11 @@ export default function PostCard({ post }) {
   const [isLoadingComments, setIsLoadingComments] = useState(false);
   const [hasLoadedComments, setHasLoadedComments] = useState(false);
 
+  // states for share
+  const [sharesCount, setShareCount] = useState(0);
+  const [isSharing, setIsSharing] = useState(false);
+  const [shareFeedback, setShareFeedback] = useState("");
+
   // Name for post
   const authorName =
     post.author?.username ??
