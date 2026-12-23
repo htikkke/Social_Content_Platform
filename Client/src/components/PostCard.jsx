@@ -194,7 +194,7 @@ export default function PostCard({ post }) {
       </div>
 
       {/* Like Count and Comment Count */}
-      {(likesCount > 0 || comments.length > 0) && (
+      {(likesCount > 0 || comments.length > 0 || sharesCount > 0) && (
         <div className="flex items-center justify-between text-xs text-slate-500 pt-1">
           <span>
             {likesCount} {likesCount === 1 ? "like" : "likes"}
@@ -204,6 +204,12 @@ export default function PostCard({ post }) {
               ? `${comments.length} ${comments.length === 1 ? "comment" : "comments"}`
               : ""}
           </span>
+          {sharesCount > 0 && (
+            <span>
+              {sharesCount}
+              {sharesCount === 1 ? "share" : "shares"}
+            </span>
+          )}
         </div>
       )}
       {/* Like,share and comment buttons */}
