@@ -144,6 +144,48 @@ export default function PostCard({ post }) {
     }
   };
 
+  // handle Share Click
+  const handleShareClick = async () => {
+    if (!postId || isSharing) return;
+
+    setIsSharing(true);
+    setShareFeedback("");
+
+    const shareUrl = `${window.location.origin}/home?post=${postId}`;
+    const shareTitle = `${authorName}'s post on SocialBook`;
+    const shareText = bodyText ? bodyText.slice(0, 120) : shareTitle;
+
+    const prevShares = sharesCount;
+    setShareCount((c) => c + 1);
+
+    try {
+      if (typeof navigator !== "undefined" && navigator.share) {
+        await navigator.share({
+          title: shareTitle,
+          text: shareText,
+          url: shareUrl,
+        });
+        setShareFeedback("Shared!");
+      } else if (
+        typeof navigator !== "undefined" &&
+        navigator.clipboard?.writeText
+      ) {
+        await navigator.clipboard.writeText(shareUrl);
+        setShareFeedback("Link copied!");
+      } else {
+        setShareFeedback("Ready to share!");
+      }
+    } catch (err) {
+      if (err?.name !== "AboutError") {
+        setShareFeedback("Could not share!");
+      }
+      setShareCount(prevShares);
+    } finally {
+      setIsSharing(false);
+      setTimeout(() => setShareFeedback(""), 2500);
+    }
+  };
+
   return (
     <article className="bg-white/80 backdrop-blur rounded-2xl p-4 shadow-sm border border-blue-100 flex flex-col gap-3">
       <header className="flex items-center justify-between">
